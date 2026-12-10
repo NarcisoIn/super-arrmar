@@ -1,0 +1,27 @@
+---
+import Abarrotes from './Abarrotes.astro';
+import Animales from './Animales.astro';
+import Bebidas from './Bebidas.astro';
+import Botanas from './Botanas.astro';
+import Higiene from './Higiene.astro';
+import Jarceria from './Jarceria.astro';
+import Lacteos from './Lacteos.astro';
+import Licores from './Licores.astro';
+import Panaderia from './Panaderia.astro';
+import Verduras from './Verduras.astro';
+
+interface Props {
+  nombre: string;
+  class?: string;
+}
+
+const iconos = {
+  Abarrotes, Animales, Bebidas, Botanas, Higiene, Jarceria, Lacteos, Licores, Panaderia,
+  Verduras, FrutasVerduras: Verduras,
+} as Record<string, typeof Abarrotes>;
+
+const { nombre, class: className } = Astro.props;
+const Icono = iconos[nombre] ?? Abarrotes;
+---
+
+<Icono class={className} />

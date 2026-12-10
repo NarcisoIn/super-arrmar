@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Fuente de títulos: Archivo, más tipo letrero; el texto sigue en Nunito Sans */
+h1, h2 {
+  font-family: 'Archivo Variable', system-ui, sans-serif;
+  font-stretch: 88%;
+}

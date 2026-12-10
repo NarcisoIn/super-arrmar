@@ -1,0 +1,68 @@
+backend:
+  name: github
+  repo: NarcisoIn/super-arrmar
+  branch: main
+
+site_url: https://superarrmar.com
+
+# Carpeta por defecto (solo la usa promociones): sube a src/assets y escribe la ruta relativa al .md.
+# Decap usa solo el nombre del archivo al resolver imágenes, así que no crees subcarpetas dentro de estas carpetas.
+media_folder: "src/assets"
+public_folder: "../../assets"
+
+collections:
+  - name: "productos"
+    label: "Productos"
+    folder: "src/content/productos"
+    # Fotos en src/assets para que Astro las optimice. "/" inicial = raíz del repo;
+    # public_folder es la ruta relativa que se escribe en el .md (desde src/content/productos/)
+    media_folder: "/src/assets/productos"
+    public_folder: "../../assets/productos"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Categoría", name: "categoria", widget: "relation", collection: "categorias", search_fields: ["title"], value_field: "{{slug}}", display_fields: ["title"]}
+      - {label: "Presentación", name: "presentacion", widget: "string", required: false}
+      - {label: "Imagen", name: "imagen", widget: "image", required: false}
+      - {label: "Etiqueta", name: "etiqueta", widget: "string", required: false}
+      - {label: "Marca", name: "marca", widget: "string", required: false}
+      - {label: "Agotado", name: "agotado", widget: "boolean", required: false, default: false, hint: "Actívalo cuando se acabe; la tarjeta se ve en gris y el botón pregunta cuándo llega"}
+
+  - name: "promociones"
+    label: "Promociones"
+    folder: "src/content/promociones"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Descripción", name: "descripcion", widget: "text"}
+      - {label: "Fecha fin", name: "fecha_fin", widget: "datetime", required: false}
+      - {label: "Imagen", name: "imagen", widget: "image", required: false}
+      - {label: "Beneficios", name: "beneficios", widget: "list", field: {label: "Beneficio", name: "beneficio", widget: "string"}}
+
+  - name: "categorias"
+    label: "Categorías"
+    folder: "src/content/categorias"
+    create: true
+    identifier_field: "title"
+    slug: "{{slug}}"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Icono", name: "icono", widget: "string", hint: "Nombre del componente (ej: Abarrotes, Bebidas, Lacteos)"}
+      - {label: "Descripción", name: "descripcion", widget: "text", required: false}
+      - {label: "Productos de ejemplo", name: "productos", widget: "string", required: false, hint: "Lista separada por comas"}
+
+  - name: "galeria"
+    label: "Galería"
+    folder: "src/content/galeria"
+    media_folder: "/src/assets/galeria"
+    public_folder: "../../assets/galeria"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Título", name: "title", widget: "string"}
+      - {label: "Descripción", name: "descripcion", widget: "text"}
+      - {label: "Imagen", name: "imagen", widget: "image"}
+      - {label: "Texto alternativo", name: "alt", widget: "string", required: false, hint: "Describe lo que se ve en la foto, para personas que usan lector de pantalla"}
+      - {label: "Clases CSS Grid", name: "clases", widget: "string", required: false, default: "md:col-span-6"}

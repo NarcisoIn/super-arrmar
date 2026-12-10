@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Arrmar - Panel de Administración</title>
+  <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url">
+</head>
+<body>
+  <!-- Script principal de Decap CMS -->
+  <!-- Versión fija + SRI: si unpkg sirve otro archivo, el navegador no lo ejecuta.
+       Al actualizar: cambia la versión aquí Y en script-src de /admin en netlify.toml, y recalcula el hash con
+       curl -sL https://unpkg.com/decap-cms@X.Y.Z/dist/decap-cms.js | openssl dgst -sha384 -binary | openssl base64 -A -->
+  <script
+    src="https://unpkg.com/decap-cms@3.17.3/dist/decap-cms.js"
+    integrity="sha384-RWRzuHfiZSWCt3nEvG7B0v3cMgM1C2UuJmgBSL92GQh4uXmNSkbcthql/mNBqvjr"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+
+
+  <!-- Vistas previas de cada colección (una por archivo, sin scripts inline por la CSP) -->
+  <script src="/admin/previews/productos.js"></script>
+  <script src="/admin/previews/promociones.js"></script>
+  <script src="/admin/previews/categorias.js"></script>
+  <script src="/admin/previews/galeria.js"></script>
+</body>
+</html>

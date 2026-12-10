@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import ProductoCard from './ProductoCard.astro';
+import CategoriaIcon from './icons/CategoriaIcon.astro';
+
+const productos = await getCollection('productos');
+const categorias = await getCollection('categorias');
+
+const productosPorCategoria = (categorias ?? []).map(cat => ({
+  ...cat.data,
+  slug: cat.id,
+  productos: (productos ?? []).filter(p => p.data.categoria === cat.id)
+})).filter(cat => cat.productos && cat.productos.length > 0);
+---
+
+<div class="mb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+    <div class="mt-4">
+        <div class="flex items-center gap-2">
+            <span class="text-[#c6161c] text-xs font-bold uppercase tracking-wider">
+                Surtido esencial
+            </span>
+        </div>
+        
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[#1a1a1a] mt-2">
+            Productos populares en tienda
+        </h2>
+        <p class="text-sm text-gray-600 mt-1">
+            Pregunta por WhatsApp si hay existencia o mándanos tu lista y te la apartamos.
+        </p>
+    </div>
+    
+    <p class="hidden md:block text-sm text-gray-600">
+        Los precios del día se consultan en mostrador.
+    </p>
+</div>
+
+<!-- Iteramos sobre las categorías -->
+<div class="flex flex-col gap-12 pt-6">
+    {productosPorCategoria.map((categoria) => (
+        <section>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-6">
+                <CategoriaIcon nombre={categoria.icono} class="w-5 h-5 text-gray-700" />
+                <h3 class="text-lg font-extrabold text-gray-800 uppercase tracking-wide">
+                    {categoria.title}
+                </h3>
+                <a href={`/categorias/${categoria.slug}/`} class="ml-auto inline-flex items-center min-h-11 px-1 text-sm font-bold text-[#c6161c] hover:text-[#a01217] hover:underline underline-offset-4 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a01217]">
+                    Ver categoría<span class="sr-only"> {categoria.title}</span> <span aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                {categoria.productos.map((producto) => (
+                    <ProductoCard producto={producto} />
+                ))}
+            </div>
+        </section>
+    ))}
+</div>

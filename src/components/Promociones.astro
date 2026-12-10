@@ -1,0 +1,124 @@
+---
+import { whatsapp } from '../config';
+import { getCollection } from 'astro:content';
+
+// Las promociones se editan desde el CMS (src/content/promociones)
+// Las vencidas se quitan al compilar y, entre deploys, el script de abajo las oculta en el navegador
+const hoy = new Date();
+const PROMOCIONES = (await getCollection('promociones'))
+    .filter((p) => !p.data.fecha_fin || p.data.fecha_fin >= hoy)
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map(({ data }) => {
+        // El precio viene dentro de beneficios ("Precio especial: $10.00"); se saca para mostrarlo en grande
+        const beneficios = data.beneficios ?? [];
+        const conPrecio = beneficios.find((b) => /\$\s*\d/.test(b));
+        const [pesos, centavos] = (conPrecio?.match(/\$\s*([\d,]+)(?:\.(\d{2}))?/)?.slice(1) ?? []);
+        return {
+        fin: data.fecha_fin?.toISOString(),
+        etiqueta: 'OFERTA',
+        precio: pesos ? { pesos, centavos: centavos ?? '00' } : null,
+        validez: data.fecha_fin
+            ? `Válido hasta el ${data.fecha_fin.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', timeZone: 'America/Mexico_City' })}`
+            : 'Válido hasta agotar existencias',
+        titulo: data.title,
+        descripcion: data.descripcion,
+        beneficios: pesos ? beneficios.filter((b) => b !== conPrecio) : beneficios,
+        };
+    });
+---
+<div class="mb-6 flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+    <div class="mt-4">
+        <div class="flex items-center gap-2">
+            <span class="text-[#c6161c] text-xs font-bold uppercase tracking-wider">
+                Ahorro y calidad
+            </span>
+        </div>
+
+        <!-- Reduje de text-3xl a 2xl para pantallas grandes -->
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[#1a1a1a] mt-2">
+            Promociones y especiales de temporada
+        </h2>
+        <p class="text-sm text-gray-600 mt-1">
+            Ofertas vigentes en la tienda. Antes de venir, pregunta por WhatsApp si todavía hay.
+        </p>
+    </div>
+    
+    <p class="mt-4 md:mt-6 hidden md:block text-sm text-gray-600">
+        Las cambiamos cada semana.
+    </p>
+</div>
+
+<p id="promos-vacio" class="pt-4 text-sm text-gray-800" hidden={PROMOCIONES.length > 0}>
+    Por ahora no hay promociones vigentes. Pregúntanos por WhatsApp por las ofertas de esta semana.
+</p>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-4">
+    {
+        PROMOCIONES.map((promo) => (
+            <div data-promo data-promo-fin={promo.fin} class="bg-[#fded8a] p-5 rounded-xl flex flex-col items-start gap-2.5 shadow-sm border border-[#fce354]/50 h-full">
+                
+                <div class="flex justify-between items-center w-full mb-1">
+                    <span class="bg-[#c6161c] text-white text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wide">
+                        {promo.etiqueta}
+                    </span>
+                    <span class="text-xs font-medium text-gray-800">
+                        {promo.validez}
+                    </span>
+                </div>
+                
+                <!-- Reduje el título de las tarjetas de text-xl a text-lg -->
+                <h3 class="text-lg font-bold text-gray-900 leading-tight">
+                    {promo.titulo}
+                </h3>
+                
+                {promo.precio && (
+                    <p class="flex items-start gap-2 text-[#c6161c] leading-none font-['Archivo_Variable',sans-serif]">
+                        <span class="sr-only">Precio especial: {promo.precio.pesos}.{promo.precio.centavos} pesos</span>
+                        <span class="flex items-start gap-2" aria-hidden="true">
+                            <span class="text-2xl font-extrabold mt-1">$</span>
+                            <span class="text-5xl md:text-6xl font-black tracking-tight">{promo.precio.pesos}</span>
+                            <span class="flex flex-col mt-1">
+                                <span class="text-xl font-extrabold">.{promo.precio.centavos}</span>
+                                <span class="text-xs font-bold uppercase tracking-wide text-[#a01217]">Precio especial</span>
+                            </span>
+                        </span>
+                    </p>
+                )}
+
+                <p class="text-sm text-gray-800 leading-relaxed">
+                    {promo.descripcion}
+                </p>
+                
+                <div class="flex flex-col gap-2 w-full mt-1 mb-4">
+                    {promo.beneficios.map((beneficio) => (
+                        <div class="flex items-start gap-1.5">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mt-0.5 text-[#c6161c] shrink-0">
+                                <path d="M20 6 9 17l-5-5"/>
+                            </svg>
+                            <span class="text-sm text-gray-800">{beneficio}</span>
+                        </div>
+                    ))}
+                </div>
+
+                <a href={whatsapp(`Hola, me interesa preguntar por la promoción: ${promo.titulo}`)} target="_blank" rel="noopener noreferrer" class="w-full mt-auto bg-[#c6161c] hover:bg-[#a01217] text-white text-xs md:text-sm font-bold min-h-11 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a01217]">
+                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    Preguntar por promoción<span class="sr-only">: {promo.titulo} (abre en nueva pestaña)</span>
+                </a>
+            </div>
+        ))
+    }
+</div>
+
+<script>
+  // Oculta las promociones que vencieron después del último deploy
+  const ahora = Date.now();
+  const tarjetas = [...document.querySelectorAll<HTMLElement>('[data-promo]')];
+  tarjetas.forEach((t) => {
+    if (t.dataset.promoFin && Date.parse(t.dataset.promoFin) < ahora) t.hidden = true;
+  });
+  if (tarjetas.length && tarjetas.every((t) => t.hidden)) {
+    document.getElementById('promos-vacio')?.removeAttribute('hidden');
+  }
+</script>

@@ -1,0 +1,49 @@
+---
+// src/pages/index.astro
+import Layout from '../layouts/Layout.astro';
+import SectionContainer from '../components/SectionContainer.astro';
+import Hero from '../components/Hero.astro';
+import Nosotros from '../components/Nosotros.astro';
+import Productos from '../components/Productos.astro';
+import Categorias from '../components/Categorias.astro';
+import Ubicacion from '../components/Ubicacion.astro';
+import Contacto from '../components/Contacto.astro';
+import Promociones from '../components/Promociones.astro';
+import Galeria from '../components/Galeria.astro';
+---
+
+<Layout title="Super Arrmar - Abarrotes, Lácteos, Alimentos, Licor, Verduras" description="Súper Arrmar en Pinotepa de Don Luis: extenso surtido en abarrotes, frutas y verduras para tu despensa.">
+    <main id="contenido" tabindex="-1" class="pt-36 w-full focus:outline-none">
+        <SectionContainer id="inicio" class="w-full -mt-26">
+            <Hero />
+        </SectionContainer>
+
+        <SectionContainer id="nosotros">
+            <Nosotros />
+        </SectionContainer>
+
+        <SectionContainer id="categorias">
+            <Categorias />
+        </SectionContainer>
+
+        <SectionContainer id="productos">
+            <Productos />
+        </SectionContainer>
+
+        <SectionContainer id="promociones">
+            <Promociones />
+        </SectionContainer>
+
+        <SectionContainer id="galeria">
+            <Galeria />
+        </SectionContainer>
+
+        <SectionContainer id="ubicacion">
+            <Ubicacion />
+        </SectionContainer>
+
+        <SectionContainer id="contacto">
+            <Contacto />
+        </SectionContainer>
+    </main>
+</Layout>

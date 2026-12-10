@@ -1,0 +1,134 @@
+---
+import { ABRE_TEXTO, CIERRA_TEXTO } from '../config';
+---
+
+<!-- ENCABEZADO -->
+<div class="mb-5 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+  <div class="mt-2">
+    <div class="flex items-center gap-2">
+      <span class="text-[#c6161c] text-xs font-bold uppercase tracking-wider">
+        Visítanos
+      </span>
+    </div>
+    <h2 class="text-2xl md:text-3xl font-extrabold text-[#1a1a1a] mt-1.5">
+      Horarios y ubicación
+    </h2>
+    <p class="text-sm text-gray-600 mt-1">
+      Estamos sobre la Av. Miguel Hidalgo, en el Barrio Grande de Pinotepa de Don Luis.
+    </p>
+  </div>
+</div>
+
+<!-- CONTENIDO DE UBICACIÓN (Grid de 2 Columnas más compacto) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch pt-6 mb-12">
+  
+  <!-- ================= COLUMNA IZQUIERDA ================= -->
+  <div class="flex flex-col gap-6 justify-between h-full">
+    
+    <!-- Bloque de Horarios (Clean & Solid) -->
+    <div class="bg-white rounded-xl p-6 border border-[#f0dc8c] flex-1 flex flex-col justify-center">
+      <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+        <h3 class="flex items-center gap-2 font-bold text-sm text-gray-900">
+          <svg aria-hidden="true" focusable="false" class="w-5 h-5 text-red-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Horario corrido
+        </h3>
+        <!-- Badge Dinámico (Abierto/Cerrado) -->
+        <span data-estado-tienda data-abierto="text-green-700" data-cerrado="text-red-700" class="invisible bg-white text-green-700 text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5 transition-colors duration-300">
+          <span data-estado-dot data-abierto="bg-green-600" data-cerrado="bg-red-600" class="w-1.5 h-1.5 rounded-full bg-green-600 transition-colors duration-300"></span>
+          <span data-estado-texto>Abierto ahora</span>
+        </span>
+      </div>
+      <p class="text-lg md:text-xl font-extrabold text-[#1a1a1a]">{ABRE_TEXTO} – {CIERRA_TEXTO}</p>
+      <p class="text-sm font-semibold text-gray-800 mt-0.5 mb-2.5">Todos los días, de lunes a domingo</p>
+      <p class="text-sm text-gray-700 leading-relaxed">No cerramos a mediodía. Puedes pasar antes del trabajo, al regresar a casa o ya de noche.</p>
+    </div>
+
+    <!-- Tarjeta Blanca: Dirección -->
+    <div class="bg-white rounded-xl p-5 shadow-sm border border-[#f0dc8c]">
+      <h3 class="flex items-center gap-2 font-bold text-sm text-gray-900 mb-3">
+        <svg aria-hidden="true" focusable="false" class="w-4 h-4 text-[#c6161c]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        Dirección
+      </h3>
+      <div class="text-sm text-gray-700 leading-relaxed mb-3">
+        <p>Av. Miguel Hidalgo S/N</p>
+        <p>Entre calles Ignacio Allende y Constitución</p>
+        <p>Colonia Barrio Grande, C.P. 71750</p>
+        <p>Pinotepa de Don Luis, Oaxaca, México.</p>
+      </div>
+      <p class="text-sm text-gray-600 mb-4">Referencia: a pocos pasos de las rutas de transporte local.</p>
+      
+      <!-- Botón Google Maps -->
+      <a href="https://www.google.com/maps/place/Abarrotes+%22Arrmar%22/@16.4282751,-97.9758467,20z/data=!4m6!3m5!1s0x85c81d2733229e4b:0x774acff3c3cd2fb6!8m2!3d16.428359!4d-97.9755436!16s%2Fg%2F11fylzjc9h?entry=ttu&g_ep=EgoyMDI2MDkxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="w-full min-h-11 bg-[#b31f2d] hover:bg-red-800 text-white flex justify-center items-center gap-2 font-bold py-2.5 px-4 rounded-xl transition-colors text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b31f2d]">
+        <svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
+        Cómo llegar con Google Maps<span class="sr-only"> (abre en nueva pestaña)</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ================= COLUMNA DERECHA ================= -->
+  <div class="flex flex-col gap-4 h-full">
+    
+    <!-- Contenedor del Mapa -->
+    <div class="bg-[#fdf6e3] rounded-xl w-full h-full min-h-[300px] relative shadow-inner overflow-hidden border border-[#f0dc8c] flex">
+      
+      <!-- Aviso mientras carga: el iframe lo tapa en cuanto Google pinta el mapa -->
+      <div class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-[#a01217]" aria-hidden="true">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+        <p class="text-sm font-semibold">Cargando mapa…</p>
+        <p class="text-xs text-gray-700">Av. Miguel Hidalgo S/N, Barrio Grande</p>
+      </div>
+
+      <!-- IFRAME DE GOOGLE MAPS (Coordenadas exactas corregidas) -->
+      <iframe 
+        title="Mapa de ubicación de Super Arrmar en Pinotepa de Don Luis (Google Maps)"
+        src="https://maps.google.com/maps?q=16.428359,-97.9755436&t=&z=19&ie=UTF8&iwloc=&output=embed" 
+        class="absolute inset-0 w-full h-full z-0 rounded-xl border-0"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin">
+      </iframe>
+
+      <!-- Capa invisible para oscurecer ligerísimamente el mapa y que las tarjetas resalten más -->
+      <div class="absolute inset-0 bg-black/5 z-0 pointer-events-none rounded-xl"></div>
+
+      <!-- Tarjeta flotante superior izquierda -->
+      <!-- Oculta en móvil: taparía la tarjeta propia de Google ("Ver mapa más grande"); abajo taparía el logo/atribución de Google -->
+      <div class="bg-white/95 backdrop-blur-sm p-2.5 rounded-xl hidden sm:flex items-center gap-3 w-max shadow-sm z-10 absolute top-4 left-4 pointer-events-none">
+        <div class="bg-[#b31f2d] rounded-full w-8 h-8 flex items-center justify-center text-white">
+          <svg aria-hidden="true" focusable="false" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+        </div>
+        <div>
+          <p class="font-bold text-xs text-[#1a1a1a]">Super ARRMAR</p>
+          <p class="text-xs text-gray-600 mt-0.5">Av. Miguel Hidalgo S/N</p>
+          <p class="text-xs text-green-700 font-bold">Pinotepa de Don Luis</p>
+        </div>
+      </div>
+    
+      <!-- Tarjeta flotante superior derecha -->
+      <div class="absolute top-4 right-4 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-lg shadow-sm text-xs font-bold text-gray-800 items-center z-10 pointer-events-none hidden sm:flex">
+        Costa Chica de Oaxaca
+      </div>
+    </div>
+
+    <!-- Tarjetas pequeñas de características (Estacionamiento y Efectivo) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="bg-white p-3 rounded-xl flex items-center gap-3 shadow-sm border border-[#f0dc8c]">
+        <span class="text-green-700 font-black text-base" aria-hidden="true">P</span>
+        <p class="text-sm text-gray-700 font-medium leading-tight">Espacio en la calle para cargar tus compras</p>
+      </div>
+      <div class="bg-white p-3 rounded-xl flex items-center gap-3 shadow-sm border border-[#f0dc8c]">
+        <svg aria-hidden="true" focusable="false" class="w-4 h-4 text-green-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+        <p class="text-sm text-gray-700 font-medium leading-tight">Aceptamos efectivo y tarjeta</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+  import '../scripts/estado-tienda';
+</script>

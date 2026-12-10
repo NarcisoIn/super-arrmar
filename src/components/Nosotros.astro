@@ -1,0 +1,86 @@
+---
+import { Picture } from 'astro:assets';
+import personalImg from '/src/assets/instalaciones/personal.webp';
+---
+
+<!-- src/components/Nosotros.astro o Hero.astro -->
+<div class="flex flex-col lg:flex-row items-center lg:items-center gap-12 py-12 -mt-20">
+  
+  <!-- Columna Izquierda: Imagen con Etiqueta Flotante -->
+  <div class="flex-1 w-full relative">
+    <div class="w-full h-80 lg:h-[440px] rounded-xl border-4 border-[#FCF2C7] shadow-sm overflow-hidden relative">
+    <Picture 
+      src={personalImg}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      pictureAttributes={{ class: 'contents' }}
+      alt="Personal de Súper Arrmar" 
+      widths={[480, 768, 1024, 1417]}
+      sizes="(min-width: 1024px) 960px, 100vw"
+      class="w-full h-full object-cover object-[center_65%]"
+    />
+    <!-- Degradado inferior opcional -->
+    <div class="absolute inset-0 bg-linear-to-t from-black/20 via-transparent to-transparent pointer-events-none"></div>
+  </div>
+  
+  <!-- Etiqueta Flotante (+20 Años) -->
+  <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 sm:left-6 sm:translate-x-0 bg-[#c6161c] text-white px-6 py-3.5 rounded-xl shadow-md flex items-center gap-4 z-10">
+      <span class="text-2xl sm:text-3xl font-black">20+</span>
+      <span class="text-xs sm:text-sm font-medium leading-tight">Años de tradición<br/>y cercanía</span>
+  </div>
+</div>
+
+  <!-- Columna Derecha: Textos y Tarjetas -->
+  <div class="flex-1 space-y-6 pt-8 lg:pt-0">
+    
+    <!-- Header de la sección -->
+    <div class="flex items-center gap-2 text-[#c6161c] text-xs font-bold uppercase tracking-wider">
+      Nuestra historia
+    </div>
+    
+    <h2 class="text-2xl md:text-3xl font-extrabold text-[#1a1a1a] leading-snug mt-2">
+      Creciendo juntos con las familias de Pinotepa de Don Luis
+    </h2>
+    
+    <div class="mt-4 text-left text-pretty text-sm md:text-base text-gray-700 leading-relaxed space-y-3">
+      <p>
+        Súper Arrmar nació en 2006 gracias al esfuerzo y la visión de una madre de familia que buscaba sacar adelante a los suyos. Empezó como una tienda pequeña en el Barrio Grande y hoy, 20 años después, sigue siendo un negocio 100% familiar.
+      </p>
+      <p>
+        Con los años fuimos ampliando el surtido para que nuestros vecinos encuentren lo que necesitan sin ir lejos: abarrotes, lácteos, frutas y verduras frescas, artículos de higiene y limpieza, y licores. También aceptamos pago con tarjeta, y aquí mismo puedes hacer recargas telefónicas y pagar servicios básicos.
+      </p>
+    </div>
+
+    <!-- Valores: lista sencilla con línea superior, sin cajas -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-4 mt-6 pt-5 border-t border-[#e8d27a]">
+      
+      <!-- Tarjeta 1 -->
+      <div class="flex items-start gap-3">
+        <svg aria-hidden="true" focusable="false" class="w-5 h-5 shrink-0 mt-0.5 text-[#c6161c]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <div>
+          <h3 class="font-bold text-gray-900 text-sm">Trato familiar</h3>
+          <p class="text-sm text-gray-700 mt-1 leading-normal">Es un negocio de familia y así te atendemos.</p>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2 -->
+      <div class="flex items-start gap-3">
+        <svg aria-hidden="true" focusable="false" class="w-5 h-5 shrink-0 mt-0.5 text-[#0d7a3a]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.72l1.189-1.19A1.5 1.5 0 0 1 5.378 3h13.243a1.5 1.5 0 0 1 1.06.44l1.19 1.189a3 3 0 0 1-.621 4.72M6.75 18h3.75a.75.75 0 0 0 .75-.75V13.5a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0-.75.75v3.75c0 .414.336.75.75.75Z"/></svg>
+        <div>
+          <h3 class="font-bold text-gray-900 text-sm">Surtido para la casa</h3>
+          <p class="text-sm text-gray-700 mt-1 leading-normal">Despensa, limpieza e higiene en un mismo lugar.</p>
+        </div>
+      </div>
+
+      <!-- Tarjeta 3 -->
+      <div class="flex items-start gap-3">
+        <svg aria-hidden="true" focusable="false" class="w-5 h-5 shrink-0 mt-0.5 text-[#a01217]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
+        <div>
+          <h3 class="font-bold text-gray-900 text-sm">Nuestra gente</h3>
+          <p class="text-sm text-gray-700 mt-1 leading-normal">Somos de aquí, de la Costa de Oaxaca.</p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>

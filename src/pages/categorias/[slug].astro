@@ -1,0 +1,79 @@
+---
+import { whatsapp } from '../../config';
+// Una página por categoría con productos: /categorias/lacteos/, /categorias/abarrotes/, ...
+// Se generan solas al compilar; una categoría nueva desde el CMS tiene página en cuanto tiene un producto.
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import ProductoCard from '../../components/ProductoCard.astro';
+import CategoriaIcon from '../../components/icons/CategoriaIcon.astro';
+
+export const getStaticPaths = (async () => {
+  const productos = await getCollection('productos');
+  const categorias = await getCollection('categorias');
+  return categorias
+    .map((categoria) => ({
+      params: { slug: categoria.id },
+      props: {
+        categoria,
+        productos: productos
+          .filter((p) => p.data.categoria === categoria.id)
+          .sort((a, b) => a.data.title.localeCompare(b.data.title, 'es')),
+      },
+    }))
+    .filter(({ props }) => props.productos.length > 0);
+}) satisfies GetStaticPaths;
+
+const { categoria, productos } = Astro.props;
+const { title, icono, descripcion } = categoria.data;
+// La descripción del CMS suele venir sin punto final ("Leche entera, yogures, quesos y cremas")
+const d = descripcion?.trim();
+const intro = d
+  ? (/[.!?…]$/.test(d) ? d : `${d}.`)
+  : `Lo que tenemos de ${title.toLowerCase()} en la tienda.`;
+const descripcionSeo = `${title} en Super Arrmar, Pinotepa de Don Luis, Oaxaca: ${productos
+  .slice(0, 4)
+  .map((p) => p.data.title)
+  .join(', ')} y más. Pregunta existencia por WhatsApp.`;
+---
+
+<Layout title={`${title} en Pinotepa de Don Luis | Super Arrmar`} description={descripcionSeo}>
+    <main id="contenido" tabindex="-1" class="grow w-full py-10 md:py-14 focus:outline-none">
+        <div class="max-w-[1900px] mx-auto px-4 sm:px-6 lg:px-8">
+            <nav aria-label="Ruta de navegación" class="text-sm text-gray-600 mb-6">
+                <ol class="flex flex-wrap items-center gap-1">
+                    <li><a href="/" class="inline-flex items-center min-h-6 underline underline-offset-2 hover:text-red-700 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a01217]">Inicio</a></li>
+                    <li aria-hidden="true">/</li>
+                    <li><a href="/#productos" class="inline-flex items-center min-h-6 underline underline-offset-2 hover:text-red-700 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a01217]">Productos</a></li>
+                    <li aria-hidden="true">/</li>
+                    <li aria-current="page" class="font-semibold text-gray-900">{title}</li>
+                </ol>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <span class="rounded-full bg-white border border-[#f0dc8c] p-3 flex items-center justify-center">
+                    <CategoriaIcon nombre={icono} class="w-7 h-7 text-red-700" />
+                </span>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-[#1a1a1a]">{title}</h1>
+            </div>
+            <p class="text-sm md:text-base text-gray-700 mt-3 max-w-2xl">
+                {intro} Los precios del día se consultan en mostrador; pregunta por WhatsApp si hay existencia y te lo apartamos.
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 pt-8">
+                {productos.map((producto) => (
+                    <ProductoCard producto={producto} nivel={2} />
+                ))}
+            </div>
+
+            <div class="mt-12 flex flex-col sm:flex-row gap-3">
+                <a href={whatsapp(`Hola, busco algo de ${title.toLowerCase()} que no vi en la página`)} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-11 px-6 rounded-xl bg-[#107c41] hover:bg-[#0c6133] text-white font-bold text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#107c41]">
+                    ¿No encuentras algo? Pregúntanos<span class="sr-only"> por WhatsApp (abre en nueva pestaña)</span>
+                </a>
+                <a href="/#categorias" class="inline-flex items-center justify-center min-h-11 px-6 rounded-xl border border-[#f0dc8c] bg-white hover:bg-[#fdf6d8] text-gray-900 font-bold text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a01217]">
+                    Ver todas las categorías
+                </a>
+            </div>
+        </div>
+    </main>
+</Layout>

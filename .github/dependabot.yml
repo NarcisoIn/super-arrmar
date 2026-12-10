@@ -1,0 +1,20 @@
+# PRs mensuales con actualizaciones agrupadas (un PR por ecosistema, no uno por paquete).
+# La CI verifica cada PR; Netlify crea un preview para probarlo antes de mergear.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

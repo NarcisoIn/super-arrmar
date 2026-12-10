@@ -1,0 +1,9 @@
+---
+const { class: clasname, id } = Astro.props;
+---
+
+<section id={id} class={`w-full ${clasname ?? ''} pb-24`}>
+    <div class="max-w-[1900px] mx-auto px-4 sm:px-6 lg:px-8">
+        <slot />
+    </div>
+</section>

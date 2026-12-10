@@ -1,5 +1,5 @@
 ---
-title: Aceite Patrona
+title: Aceite Patrona A
 categoria: abarrotes
 presentacion: 1 Litro
 imagen: ../../assets/productos/9_aceite_patrona.webp
